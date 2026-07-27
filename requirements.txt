@@ -1,0 +1,6 @@
+langgraph>=0.2.0
+langchain-core>=0.3.0
+streamlit>=1.57.0
+duckdb>=1.0.0
+duckduckgo-search>=6.0.0
+
