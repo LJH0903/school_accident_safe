@@ -1,6 +1,19 @@
+# 🧠 Agent Orchestration & LLM Integration
 langgraph>=0.2.0
+langchain>=0.3.0
 langchain-core>=0.3.0
-streamlit>=1.57.0
-duckdb>=1.0.0
-duckduckgo-search>=6.0.0
+langchain-openai>=0.2.0
+openai>=1.0.0
+pydantic>=2.0.0
 
+# 📊 Data Pipeline & Analytics (DuckDB OLAP)
+duckdb>=1.0.0
+pandas>=2.0.0
+openpyxl>=3.1.0          # 엑셀(.xlsx) 실데이터 전처리(preprocess.py) 필수 라이브러리
+
+# 🌐 Web Search Integration (레거시 duckduckgo-search 제거 후 2026 규격 패치)
+ddgs>=1.0.0
+
+# 🎨 UI & Interactive Dashboard
+streamlit>=1.35.0
+python-dotenv>=1.0.0
