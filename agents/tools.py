@@ -64,7 +64,7 @@ def query_high_risk_db_tool(school_level: str | None, location: str | None, inju
                 
             if conditions:
                 sql += " " + " ".join(conditions)
-                
+            print(sql)    
             stats_result = connection.execute(sql, params).fetchone()
             
             # 2. 가장 빈번한 사고 형태와 활동 추출 (기존 기능 유지)
