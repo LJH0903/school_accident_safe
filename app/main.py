@@ -19,7 +19,7 @@ from agents.graph import build_crisis_response_graph
 from dotenv import load_dotenv
 load_dotenv(override=True)
 
-st.set_page_config(page_title="학교 안전 위기대응", page_icon="🛡️", layout="wide")
+st.set_page_config(page_title="학교 안전사고 위기대응", page_icon="🛡️", layout="wide")
 
 
 def _init_session() -> None:
@@ -93,8 +93,8 @@ with st.sidebar:
         
     st.divider()
 
-st.title("🛡️ 학교 안전사고 위기대응 솔루션")
-st.caption("대용량 보상 데이터 OLAP 통계 분석 · 학생안전 매뉴얼(RAG) 기반 위기관리 Multi-Agent 시스템")
+st.title("🛡️ 학교 안전사고 위기대응 지원 시스템")
+st.caption("공공 보상 데이터 통계 검증 및 학생안전 공식 지침 기반의 실시간 통합 위기관리 솔루션")
 st.divider()
 
 # 사고 정황 입력 UI
@@ -140,7 +140,7 @@ if submitted:
     if not location.strip() or not injury_part.strip():
         st.error("사고 장소와 부상 부위를 모두 명확히 입력해 주세요.")
     else:
-        with st.spinner("🤖 Multi-Agent가 과거 데이터 분석 및 최신 매뉴얼 근거를 탐색 중입니다..."):
+        with st.spinner("과거 데이터 분석 및 학생안전 매뉴얼로 초안 작성 중입니다..."):
             _start_analysis(school_level, location.strip(), injury_part.strip())
 
 result = st.session_state.result
@@ -150,17 +150,16 @@ if not result:
 
 # 메트릭 지표 시각화 영역
 st.divider()
-st.subheader("📊 2단계: 에이전트 다차원 통합 분석 결과")
+st.subheader("📊 2단계: 사고 정황 종합 분석 결과 요약")
 metrics_cols = st.columns(3)  
-status_map = {"pending": "🧑‍⚖️ 인간 승인 대기", "approved": "🟢 최종 승인 완료", "rejected": "🔴 반려 및 재분석"}
+status_map = {"pending": "🧑‍⚖️ 승인 대기", "approved": "🟢 최종 승인 완료", "rejected": "🔴 반려 및 재분석"}
 
 current_data_res = result.get("data_result", {})
 current_metrics = current_data_res.get("metrics", {})
 total_incidents = current_metrics.get("total_count", 0)
 
 metrics_cols[0].metric("진행 상태", status_map.get(result.get("review_status"), "진행 중"))
-metrics_cols[1].metric("매핑된 과거 고위험군 규모", f"{total_incidents:,} 건")
-metrics_cols[2].metric("감지된 시스템 에러", len(result.get("errors", [])))
+metrics_cols[1].metric("매핑된 과거 고위험군 사고건수", f"{total_incidents:,} 건")
 
 # 분석 탭 레이아웃 구성
 tab_draft, tab_evidence = st.tabs(["📋 위기대응 조치안 초안", "📚 데이터 및 분석 근거 데이터"])
@@ -170,7 +169,7 @@ with tab_draft:
         st.success("🏆 승인 및 확정된 최종 위기관리 가이드라인입니다.")
         st.markdown(result["final_response"])
         st.download_button(
-            "💾 최종 대응 가이드라인 다운로드 (.md)",
+            "💾 최종 대응 가이드라인 다운로드",
             result["final_response"],
             file_name=f"GoldenTime_Final_Response_{school_level}_{location}.md",
             mime="text/markdown",
@@ -205,7 +204,7 @@ with tab_evidence:
     st.markdown("### 📖 2. 학생안전 매뉴얼 근거 데이터")
     manual_context = result.get("manual_context", "").strip()
     if manual_context:
-        with st.expander("📚 RAG로 로드된 학생안전 매뉴얼 원문 보기 (검증용)", expanded=True):
+        with st.expander("📚 RAG학습된 학생안전 매뉴얼 원문 보기", expanded=True):
             st.text(manual_context)
     else:
         st.error("매뉴얼 데이터가 매핑되지 않았거나 근거 문단을 찾지 못했습니다.")
@@ -213,7 +212,7 @@ with tab_evidence:
 # Human-in-the-loop 검토 영역
 if result.get("review_status") == "pending":
     st.divider()
-    st.subheader("🧑‍⚖️ 3단계: Human-in-the-loop 최종 통제 레이어")
+    st.subheader("🧑‍⚖️ 3단계: 관리자 최종 검토 및 조치 지시")
     st.info("법적 리스크 및 행정 보고 매뉴얼 준수 여부를 최종 검토한 후, 조치안을 승인하거나 보완 요청(반려)을 하십시오.")
     
     with st.form("review_form"):
