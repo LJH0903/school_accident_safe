@@ -26,9 +26,9 @@ def finalize_response(state: CrisisResponseState) -> dict:
     # 승인된 경우
     if review_status == "approved":
         final_report = (
-            "=======================================\n"
+            "=====================================\n"
             "🚨 학교 안전사고 대응 가이드\n"
-            "=======================================\n\n"
+            "=====================================\n\n"
             f"{metrics_summary}"
             "### 📚 대응 근거\n"
             "- 학생안전 매뉴얼(RAG)\n"
@@ -37,7 +37,7 @@ def finalize_response(state: CrisisResponseState) -> dict:
             f"{draft_response}\n\n"
             "--------------------------------------------------\n"
             f"📢 검토 메모 : {feedback or '특이사항 없음'}\n"
-            "======================================="
+            "====================================="
         )
         status = "approved"
         detail_msg = "DuckDB 통계와 학생안전 매뉴얼을 기반으로 최종 대응 가이드 생성 완료"
